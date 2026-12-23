@@ -4,6 +4,28 @@ CollabHub is a full-stack team-building platform for students, recent graduates,
 
 ---
 
+## Screenshots
+
+### Dashboard
+![CollabHub Dashboard](docs/screenshots/01-dashboard.png)
+
+### Find Teammates (Smart Match)
+![Find Teammates Smart Match](docs/screenshots/02-find-teammates.png)
+
+### Community Leaderboard
+![Community Leaderboard](docs/screenshots/03-leaderboard.png)
+
+### Projects Board
+![Projects Board](docs/screenshots/04-projects.png)
+
+### AI Assistant (Embedded Streamlit + LangChain)
+![Streamlit AI Assistant with Temperature Slider](docs/screenshots/05-ai-assistant-streamlit.png)
+
+### Profile & Settings
+![Profile and Settings Modal](docs/screenshots/06-profile-settings.png)
+
+---
+
 ## Key Features
 
 - **Dashboard**: Live platform stats, top verified builders, quick actions, and PDF resume skill import.
