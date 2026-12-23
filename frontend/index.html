@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CollabHub — AI Student Teammate Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=1" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">⚡</div>
+          <div>
+            <div class="brand-name">CollabHub</div>
+            <div class="brand-sub">GenAI &amp; Agentic</div>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav-links">
+          <button class="nav-btn active" data-view="dashboard">🏠 Dashboard</button>
+          <button class="nav-btn" data-view="matchmaker">🤖 AI Matchmaker</button>
+          <button class="nav-btn" data-view="projects">📁 Projects</button>
+          <button class="nav-btn" data-view="endorsements">🏅 Endorsements</button>
+          <button class="nav-btn" data-view="recruiter">🔎 Recruiter Scout</button>
+          <button class="nav-btn" data-view="messages">💬 Messages</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div id="user-box" class="user-box hidden">
+            <div class="user-name" id="sidebar-user-name"></div>
+            <div class="user-role" id="sidebar-user-role"></div>
+            <button id="logout-btn" class="btn btn-secondary btn-sm btn-full">Sign Out</button>
+          </div>
+          <button id="open-auth-btn" class="btn btn-primary btn-sm btn-full">Sign In / Register</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="page-title">Dashboard</h1>
+            <p class="subtitle" id="page-subtitle">
+              Real vector search, grounded RAG matching, and a LangGraph team-builder agent.
+            </p>
+          </div>
+          <span class="badge">LIVE · ChromaDB + LangGraph</span>
+        </header>
+
+        <div id="toast" class="toast hidden" role="status"></div>
+
+        <!-- View: Dashboard -->
+        <section id="view-dashboard" class="view">
+          <div class="stats-grid">
+            <div class="card stat-card">
+              <div class="stat-label">Verified Students</div>
+              <div class="stat-value" id="stat-students">--</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-label">Active Projects</div>
+              <div class="stat-value" id="stat-projects">--</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-label">Completed (Proof-of-Work)</div>
+              <div class="stat-value" id="stat-completed">--</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-label">Vector Engine</div>
+              <div class="stat-value stat-value--sm">384-D</div>
+              <div class="stat-hint">ChromaDB · MiniLM</div>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <div class="card">
+              <h2>Quick Actions</h2>
+              <p class="muted">
+                Describe any project idea and let CollabHub's RAG Matchmaker or 4-node LangGraph
+                Agent assemble a balanced team backed by verified endorsements.
+              </p>
+              <div class="action-row">
+                <button class="btn btn-primary" data-jump="matchmaker">Launch AI Matchmaker</button>
+                <button class="btn btn-secondary" data-jump="projects">Browse Projects</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Top Verified Builders</h2>
+              <div id="top-builders" class="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: AI Matchmaker & LangGraph Team Builder -->
+        <section id="view-matchmaker" class="view hidden">
+          <div class="tabs">
+            <button class="tab-btn active" data-mode="rag">RAG Semantic Match</button>
+            <button class="tab-btn" data-mode="agent">LangGraph Team Builder</button>
+          </div>
+
+          <!-- RAG Match Form -->
+          <div id="panel-rag" class="card">
+            <h2>RAG Semantic Teammate Match</h2>
+            <form id="rag-form" class="form">
+              <label>
+                Project description
+                <textarea
+                  id="rag-desc"
+                  rows="3"
+                  placeholder="Build a RAG study assistant with FastAPI backend, ChromaDB vectors, and a clean web UI..."
+                  required
+                ></textarea>
+              </label>
+              <div class="form-row">
+                <label>
+                  Required skills (comma-separated)
+                  <input id="rag-skills" type="text" placeholder="Python, FastAPI, RAG, React" />
+                </label>
+                <label>
+                  Top K matches
+                  <input id="rag-topk" type="number" min="1" max="10" value="5" />
+                </label>
+              </div>
+              <label class="checkbox-label">
+                <input id="rag-use-llm" type="checkbox" checked />
+                Use LLM (Groq / OpenAI) for grounded RAG explanations
+              </label>
+              <button type="submit" class="btn btn-primary" id="rag-submit-btn">Find Best Teammates</button>
+            </form>
+            <div id="rag-meta" class="meta-bar hidden"></div>
+            <div id="rag-results" class="results-grid"></div>
+          </div>
+
+          <!-- LangGraph Agent Form -->
+          <div id="panel-agent" class="card hidden">
+            <h2>LangGraph 4-Node AI Team Builder</h2>
+            <p class="muted">
+              Parses your idea into roles → searches ChromaDB → ranks by availability &amp; verified
+              endorsements (retries once if incomplete) → drafts a grounded invite message.
+            </p>
+            <form id="agent-form" class="form">
+              <label>
+                Project idea
+                <textarea
+                  id="agent-desc"
+                  rows="3"
+                  placeholder="Create an AI hackathon app that monitors campus energy usage with ML predictions and a dashboard..."
+                  required
+                ></textarea>
+              </label>
+              <div class="form-row">
+                <label>
+                  Preferred skills (optional, comma-separated)
+                  <input id="agent-skills" type="text" placeholder="Python, React, UI/UX" />
+                </label>
+                <label>
+                  Team size
+                  <input id="agent-size" type="number" min="2" max="6" value="3" />
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary" id="agent-submit-btn">Build Team with Agent</button>
+            </form>
+
+            <div id="agent-output" class="hidden">
+              <div class="subcard">
+                <h3>Agent Execution Trace</h3>
+                <ol id="agent-trace" class="trace-list"></ol>
+                <div id="agent-badges" class="tags"></div>
+              </div>
+              <div id="agent-team" class="results-grid"></div>
+              <div class="subcard">
+                <h3>Overall Skill Gaps</h3>
+                <div id="agent-gaps" class="tags"></div>
+              </div>
+              <div class="subcard">
+                <div class="subcard-head">
+                  <h3>Draft Invite Message</h3>
+                  <button id="copy-invite-btn" class="btn btn-secondary btn-sm">Copy</button>
+                </div>
+                <p id="agent-invite" class="invite-box"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Projects -->
+        <section id="view-projects" class="view hidden">
+          <div class="card">
+            <h2>Create New Project</h2>
+            <form id="project-form" class="form">
+              <div class="form-row">
+                <label>
+                  Project title
+                  <input id="proj-title" type="text" placeholder="AI Resume Reviewer" required />
+                </label>
+                <label>
+                  Domain
+                  <select id="proj-domain">
+                    <option>AI/ML</option>
+                    <option>Web Dev</option>
+                    <option>Data Science</option>
+                    <option>Cloud / DevOps</option>
+                    <option>Design</option>
+                  </select>
+                </label>
+                <label>
+                  Team size
+                  <input id="proj-size" type="number" min="2" max="10" value="4" />
+                </label>
+              </div>
+              <label>
+                Description
+                <textarea id="proj-desc" rows="2" placeholder="Describe goals and deliverables..." required></textarea>
+              </label>
+              <label>
+                Required skills (comma-separated)
+                <input id="proj-skills" type="text" placeholder="Python, FastAPI, React" />
+              </label>
+              <button type="submit" class="btn btn-primary">Create Project</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h2>Projects Board</h2>
+              <select id="proj-filter-status" class="inline-select">
+                <option value="">All Statuses</option>
+                <option value="Recruiting">Recruiting</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div id="projects-list" class="results-grid"></div>
+          </div>
+        </section>
+
+        <!-- View: Endorsements -->
+        <section id="view-endorsements" class="view hidden">
+          <div class="grid-two">
+            <div class="card">
+              <h2>Give Verified Endorsement</h2>
+              <p class="muted">
+                Proof-of-Work rule: endorsements are unlocked <strong>only</strong> after a shared
+                project is marked <strong>Completed</strong>.
+              </p>
+              <form id="endorse-form" class="form">
+                <label>
+                  Completed project
+                  <select id="end-project" required></select>
+                </label>
+                <label>
+                  Teammate to endorse
+                  <select id="end-recipient" required></select>
+                </label>
+                <label>
+                  Skill endorsed
+                  <input id="end-skill" type="text" placeholder="RAG, FastAPI, React..." required />
+                </label>
+                <label>
+                  Comment
+                  <textarea id="end-comment" rows="2" placeholder="Specific contribution on this project..."></textarea>
+                </label>
+                <button type="submit" class="btn btn-primary">Submit Endorsement</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>Your Verified Endorsements</h2>
+              <div id="my-endorsements" class="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Recruiter Scout -->
+        <section id="view-recruiter" class="view hidden">
+          <div class="card">
+            <div class="section-head">
+              <h2>Recruiter Talent Scout</h2>
+              <div class="filter-bar">
+                <input id="scout-skill" type="text" placeholder="Filter by skill (e.g. RAG)" />
+                <input id="scout-min-end" type="number" min="0" value="0" style="width: 110px" />
+                <button id="scout-btn" class="btn btn-primary btn-sm">Filter</button>
+              </div>
+            </div>
+            <p class="muted">Student emails are masked by default for privacy.</p>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Email (Masked)</th>
+                    <th>University</th>
+                    <th>Skills</th>
+                    <th>Endorsements</th>
+                    <th>Completed</th>
+                    <th>Success Rate</th>
+                  </tr>
+                </thead>
+                <tbody id="scout-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Messaging -->
+        <section id="view-messages" class="view hidden">
+          <div class="card">
+            <h2>Workspace Chat (Guardrail Protected)</h2>
+            <p class="muted">
+              Messages pass a safety guardrail that blocks spam, toxic language, and prompt-injection attempts.
+            </p>
+            <div id="messages-list" class="chat-box"></div>
+            <form id="message-form" class="chat-form">
+              <input id="msg-input" type="text" placeholder="Write a message to the workspace..." required />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+            <p id="msg-error" class="error-text hidden"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal hidden" aria-modal="true" role="dialog">
+      <div class="modal-card">
+        <div class="section-head">
+          <h2 id="auth-modal-title">Sign In</h2>
+          <button id="close-auth-btn" class="btn-icon" aria-label="Close">✕</button>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" data-auth="login">Sign In</button>
+          <button class="tab-btn" data-auth="register">Register</button>
+        </div>
+
+        <form id="login-form" class="form">
+          <label>Email <input id="login-email" type="email" required /></label>
+          <label>Password <input id="login-password" type="password" required /></label>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+          <div class="demo-row">
+            <button type="button" id="demo-student-btn" class="btn btn-secondary btn-sm">Demo Student</button>
+            <button type="button" id="demo-recruiter-btn" class="btn btn-secondary btn-sm">Demo Recruiter</button>
+          </div>
+        </form>
+
+        <form id="register-form" class="form hidden">
+          <label>Full name <input id="reg-name" type="text" required /></label>
+          <label>
+            Role
+            <select id="reg-role">
+              <option value="student">Student (.edu email required)</option>
+              <option value="recruiter">Recruiter</option>
+            </select>
+          </label>
+          <label>Email <input id="reg-email" type="email" placeholder="you@university.edu" required /></label>
+          <label>Password <input id="reg-password" type="password" minlength="6" required /></label>
+          <div class="form-row">
+            <label>Major <input id="reg-major" type="text" value="Computer Science" /></label>
+            <label>University <input id="reg-uni" type="text" value="MIT" /></label>
+          </div>
+          <label>Skills (comma-separated) <input id="reg-skills" type="text" placeholder="Python, React, RAG" /></label>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+        <p id="auth-error" class="error-text hidden"></p>
+      </div>
+    </div>
+
+    <button id="chat-toggle" class="btn btn-primary">Find a teammate</button>
+    <div id="chat-panel" class="hidden" role="dialog" aria-label="Teammate finder">
+      <div id="chat-log" aria-live="polite"><div class="chat-msg bot">Tell me what you want to build, or ask for people like me.</div></div>
+      <label>Upload resume (PDF) <input id="resume-file" type="file" accept="application/pdf" /></label>
+      <form id="chat-form">
+        <input id="chat-input" maxlength="500" aria-label="Your message" placeholder="I need someone who knows React" />
+        <button class="btn btn-primary">Send</button>
+      </form>
+    </div>
+
+    <script type="module" src="app.js?v=3"></script>
+  </body>
+</html>

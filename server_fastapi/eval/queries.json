@@ -1,0 +1,883 @@
+[
+ {
+  "query": "someone to build our React frontend",
+  "skill": "React",
+  "relevant": [
+   "abigail.thomas15@university.edu",
+   "alex.chen@mit.edu",
+   "ava.garcia5@university.edu",
+   "elena.r@cmu.edu",
+   "ella.sanchez25@university.edu",
+   "ethan.hernandez10@university.edu",
+   "jackson.lee20@university.edu",
+   "julian.green40@university.edu",
+   "liam.smith0@university.edu",
+   "penelope.scott35@university.edu",
+   "wyatt.walker30@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "need help with component based web interfaces",
+  "skill": "React",
+  "relevant": [
+   "abigail.thomas15@university.edu",
+   "alex.chen@mit.edu",
+   "ava.garcia5@university.edu",
+   "elena.r@cmu.edu",
+   "ella.sanchez25@university.edu",
+   "ethan.hernandez10@university.edu",
+   "jackson.lee20@university.edu",
+   "julian.green40@university.edu",
+   "liam.smith0@university.edu",
+   "penelope.scott35@university.edu",
+   "wyatt.walker30@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "looking for a ReactJS developer",
+  "skill": "React",
+  "relevant": [
+   "abigail.thomas15@university.edu",
+   "alex.chen@mit.edu",
+   "ava.garcia5@university.edu",
+   "elena.r@cmu.edu",
+   "ella.sanchez25@university.edu",
+   "ethan.hernandez10@university.edu",
+   "jackson.lee20@university.edu",
+   "julian.green40@university.edu",
+   "liam.smith0@university.edu",
+   "penelope.scott35@university.edu",
+   "wyatt.walker30@university.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "who can make the single page app interactive",
+  "skill": "React",
+  "relevant": [
+   "abigail.thomas15@university.edu",
+   "alex.chen@mit.edu",
+   "ava.garcia5@university.edu",
+   "elena.r@cmu.edu",
+   "ella.sanchez25@university.edu",
+   "ethan.hernandez10@university.edu",
+   "jackson.lee20@university.edu",
+   "julian.green40@university.edu",
+   "liam.smith0@university.edu",
+   "penelope.scott35@university.edu",
+   "wyatt.walker30@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "a Python programmer for our hackathon",
+  "skill": "Python",
+  "relevant": [
+   "asher.torres36@university.edu",
+   "benjamin.miller6@university.edu",
+   "chloe.young31@university.edu",
+   "daniel.taylor16@university.edu",
+   "elizabeth.martin19@university.edu",
+   "emma.johnson1@university.edu",
+   "grace.robinson29@university.edu",
+   "harper.lopez11@university.edu",
+   "henry.anderson14@university.edu",
+   "jack.harris24@university.edu",
+   "james.jones4@university.edu",
+   "layla.flores39@university.edu",
+   "luke.wright34@university.edu",
+   "marcus.vance@berkeley.edu",
+   "mia.martinez9@university.edu",
+   "nora.adams41@university.edu",
+   "owen.clark26@university.edu",
+   "s.rodriguez@stanford.edu",
+   "sofia.perez21@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "need someone to write backend scripts in Python",
+  "skill": "Python",
+  "relevant": [
+   "asher.torres36@university.edu",
+   "benjamin.miller6@university.edu",
+   "chloe.young31@university.edu",
+   "daniel.taylor16@university.edu",
+   "elizabeth.martin19@university.edu",
+   "emma.johnson1@university.edu",
+   "grace.robinson29@university.edu",
+   "harper.lopez11@university.edu",
+   "henry.anderson14@university.edu",
+   "jack.harris24@university.edu",
+   "james.jones4@university.edu",
+   "layla.flores39@university.edu",
+   "luke.wright34@university.edu",
+   "marcus.vance@berkeley.edu",
+   "mia.martinez9@university.edu",
+   "nora.adams41@university.edu",
+   "owen.clark26@university.edu",
+   "s.rodriguez@stanford.edu",
+   "sofia.perez21@university.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "teammate comfortable coding in Python",
+  "skill": "Python",
+  "relevant": [
+   "asher.torres36@university.edu",
+   "benjamin.miller6@university.edu",
+   "chloe.young31@university.edu",
+   "daniel.taylor16@university.edu",
+   "elizabeth.martin19@university.edu",
+   "emma.johnson1@university.edu",
+   "grace.robinson29@university.edu",
+   "harper.lopez11@university.edu",
+   "henry.anderson14@university.edu",
+   "jack.harris24@university.edu",
+   "james.jones4@university.edu",
+   "layla.flores39@university.edu",
+   "luke.wright34@university.edu",
+   "marcus.vance@berkeley.edu",
+   "mia.martinez9@university.edu",
+   "nora.adams41@university.edu",
+   "owen.clark26@university.edu",
+   "s.rodriguez@stanford.edu",
+   "sofia.perez21@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "build REST APIs with FastAPI",
+  "skill": "FastAPI",
+  "relevant": [
+   "asher.torres36@university.edu",
+   "benjamin.miller6@university.edu",
+   "chloe.young31@university.edu",
+   "daniel.taylor16@university.edu",
+   "elizabeth.martin19@university.edu",
+   "emma.johnson1@university.edu",
+   "grace.robinson29@university.edu",
+   "harper.lopez11@university.edu",
+   "henry.anderson14@university.edu",
+   "jack.harris24@university.edu",
+   "james.jones4@university.edu",
+   "layla.flores39@university.edu",
+   "luke.wright34@university.edu",
+   "mia.martinez9@university.edu",
+   "nora.adams41@university.edu",
+   "owen.clark26@university.edu",
+   "s.rodriguez@stanford.edu",
+   "sofia.perez21@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "need a person to expose our model as a web service",
+  "skill": "FastAPI",
+  "relevant": [
+   "asher.torres36@university.edu",
+   "benjamin.miller6@university.edu",
+   "chloe.young31@university.edu",
+   "daniel.taylor16@university.edu",
+   "elizabeth.martin19@university.edu",
+   "emma.johnson1@university.edu",
+   "grace.robinson29@university.edu",
+   "harper.lopez11@university.edu",
+   "henry.anderson14@university.edu",
+   "jack.harris24@university.edu",
+   "james.jones4@university.edu",
+   "layla.flores39@university.edu",
+   "luke.wright34@university.edu",
+   "mia.martinez9@university.edu",
+   "nora.adams41@university.edu",
+   "owen.clark26@university.edu",
+   "s.rodriguez@stanford.edu",
+   "sofia.perez21@university.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "async Python API developer",
+  "skill": "FastAPI",
+  "relevant": [
+   "asher.torres36@university.edu",
+   "benjamin.miller6@university.edu",
+   "chloe.young31@university.edu",
+   "daniel.taylor16@university.edu",
+   "elizabeth.martin19@university.edu",
+   "emma.johnson1@university.edu",
+   "grace.robinson29@university.edu",
+   "harper.lopez11@university.edu",
+   "henry.anderson14@university.edu",
+   "jack.harris24@university.edu",
+   "james.jones4@university.edu",
+   "layla.flores39@university.edu",
+   "luke.wright34@university.edu",
+   "mia.martinez9@university.edu",
+   "nora.adams41@university.edu",
+   "owen.clark26@university.edu",
+   "s.rodriguez@stanford.edu",
+   "sofia.perez21@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "someone who has built multi step AI agents",
+  "skill": "LangGraph",
+  "relevant": [
+   "elizabeth.martin19@university.edu",
+   "grace.robinson29@university.edu",
+   "henry.anderson14@university.edu",
+   "jack.harris24@university.edu",
+   "james.jones4@university.edu",
+   "layla.flores39@university.edu",
+   "luke.wright34@university.edu",
+   "mia.martinez9@university.edu",
+   "s.rodriguez@stanford.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "need a LangGraph developer",
+  "skill": "LangGraph",
+  "relevant": [
+   "elizabeth.martin19@university.edu",
+   "grace.robinson29@university.edu",
+   "henry.anderson14@university.edu",
+   "jack.harris24@university.edu",
+   "james.jones4@university.edu",
+   "layla.flores39@university.edu",
+   "luke.wright34@university.edu",
+   "mia.martinez9@university.edu",
+   "s.rodriguez@stanford.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "orchestrate a stateful agent workflow",
+  "skill": "LangGraph",
+  "relevant": [
+   "elizabeth.martin19@university.edu",
+   "grace.robinson29@university.edu",
+   "henry.anderson14@university.edu",
+   "jack.harris24@university.edu",
+   "james.jones4@university.edu",
+   "layla.flores39@university.edu",
+   "luke.wright34@university.edu",
+   "mia.martinez9@university.edu",
+   "s.rodriguez@stanford.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "chatbot that answers from our own documents",
+  "skill": "RAG",
+  "relevant": [
+   "alexander.gonzalez12@university.edu",
+   "emily.moore17@university.edu",
+   "grayson.nelson42@university.edu",
+   "matthew.allen32@university.edu",
+   "noah.williams2@university.edu",
+   "riley.nguyen37@university.edu",
+   "s.rodriguez@stanford.edu",
+   "scarlett.ramirez27@university.edu",
+   "sebastian.thompson22@university.edu",
+   "sophia.davis7@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "need retrieval augmented generation experience",
+  "skill": "RAG",
+  "relevant": [
+   "alexander.gonzalez12@university.edu",
+   "emily.moore17@university.edu",
+   "grayson.nelson42@university.edu",
+   "matthew.allen32@university.edu",
+   "noah.williams2@university.edu",
+   "riley.nguyen37@university.edu",
+   "s.rodriguez@stanford.edu",
+   "scarlett.ramirez27@university.edu",
+   "sebastian.thompson22@university.edu",
+   "sophia.davis7@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "ground LLM answers in a knowledge base",
+  "skill": "RAG",
+  "relevant": [
+   "alexander.gonzalez12@university.edu",
+   "emily.moore17@university.edu",
+   "grayson.nelson42@university.edu",
+   "matthew.allen32@university.edu",
+   "noah.williams2@university.edu",
+   "riley.nguyen37@university.edu",
+   "s.rodriguez@stanford.edu",
+   "scarlett.ramirez27@university.edu",
+   "sebastian.thompson22@university.edu",
+   "sophia.davis7@university.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "help analysing text and language data",
+  "skill": "NLP",
+  "relevant": [
+   "alexander.gonzalez12@university.edu",
+   "emily.moore17@university.edu",
+   "grayson.nelson42@university.edu",
+   "matthew.allen32@university.edu",
+   "noah.williams2@university.edu",
+   "riley.nguyen37@university.edu",
+   "s.rodriguez@stanford.edu",
+   "scarlett.ramirez27@university.edu",
+   "sebastian.thompson22@university.edu",
+   "sophia.davis7@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "an NLP person for sentiment analysis",
+  "skill": "NLP",
+  "relevant": [
+   "alexander.gonzalez12@university.edu",
+   "emily.moore17@university.edu",
+   "grayson.nelson42@university.edu",
+   "matthew.allen32@university.edu",
+   "noah.williams2@university.edu",
+   "riley.nguyen37@university.edu",
+   "s.rodriguez@stanford.edu",
+   "scarlett.ramirez27@university.edu",
+   "sebastian.thompson22@university.edu",
+   "sophia.davis7@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "extract information from resumes written in plain language",
+  "skill": "NLP",
+  "relevant": [
+   "alexander.gonzalez12@university.edu",
+   "emily.moore17@university.edu",
+   "grayson.nelson42@university.edu",
+   "matthew.allen32@university.edu",
+   "noah.williams2@university.edu",
+   "riley.nguyen37@university.edu",
+   "s.rodriguez@stanford.edu",
+   "scarlett.ramirez27@university.edu",
+   "sebastian.thompson22@university.edu",
+   "sophia.davis7@university.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "containerise our app for deployment",
+  "skill": "Docker",
+  "relevant": [
+   "asher.torres36@university.edu",
+   "benjamin.miller6@university.edu",
+   "chloe.young31@university.edu",
+   "daniel.taylor16@university.edu",
+   "emma.johnson1@university.edu",
+   "harper.lopez11@university.edu",
+   "marcus.vance@berkeley.edu",
+   "nora.adams41@university.edu",
+   "owen.clark26@university.edu",
+   "sofia.perez21@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "need Docker help",
+  "skill": "Docker",
+  "relevant": [
+   "asher.torres36@university.edu",
+   "benjamin.miller6@university.edu",
+   "chloe.young31@university.edu",
+   "daniel.taylor16@university.edu",
+   "emma.johnson1@university.edu",
+   "harper.lopez11@university.edu",
+   "marcus.vance@berkeley.edu",
+   "nora.adams41@university.edu",
+   "owen.clark26@university.edu",
+   "sofia.perez21@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "someone to package services so they run anywhere",
+  "skill": "Docker",
+  "relevant": [
+   "asher.torres36@university.edu",
+   "benjamin.miller6@university.edu",
+   "chloe.young31@university.edu",
+   "daniel.taylor16@university.edu",
+   "emma.johnson1@university.edu",
+   "harper.lopez11@university.edu",
+   "marcus.vance@berkeley.edu",
+   "nora.adams41@university.edu",
+   "owen.clark26@university.edu",
+   "sofia.perez21@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "design a user friendly interface",
+  "skill": "UI/UX",
+  "relevant": [
+   "avery.white23@university.edu",
+   "camila.king33@university.edu",
+   "carter.hill38@university.edu",
+   "elena.r@cmu.edu",
+   "evelyn.wilson13@university.edu",
+   "lucas.rodriguez8@university.edu",
+   "michael.jackson18@university.edu",
+   "olivia.brown3@university.edu",
+   "theodore.lewis28@university.edu",
+   "zoey.baker43@university.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "need a UX designer for wireframes",
+  "skill": "UI/UX",
+  "relevant": [
+   "avery.white23@university.edu",
+   "camila.king33@university.edu",
+   "carter.hill38@university.edu",
+   "elena.r@cmu.edu",
+   "evelyn.wilson13@university.edu",
+   "lucas.rodriguez8@university.edu",
+   "michael.jackson18@university.edu",
+   "olivia.brown3@university.edu",
+   "theodore.lewis28@university.edu",
+   "zoey.baker43@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "improve how our app feels to use",
+  "skill": "UI/UX",
+  "relevant": [
+   "avery.white23@university.edu",
+   "camila.king33@university.edu",
+   "carter.hill38@university.edu",
+   "elena.r@cmu.edu",
+   "evelyn.wilson13@university.edu",
+   "lucas.rodriguez8@university.edu",
+   "michael.jackson18@university.edu",
+   "olivia.brown3@university.edu",
+   "theodore.lewis28@university.edu",
+   "zoey.baker43@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "make the website look polished with CSS",
+  "skill": "CSS",
+  "relevant": [
+   "avery.white23@university.edu",
+   "camila.king33@university.edu",
+   "carter.hill38@university.edu",
+   "elena.r@cmu.edu",
+   "evelyn.wilson13@university.edu",
+   "lucas.rodriguez8@university.edu",
+   "michael.jackson18@university.edu",
+   "olivia.brown3@university.edu",
+   "theodore.lewis28@university.edu",
+   "zoey.baker43@university.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "styling and responsive layout help",
+  "skill": "CSS",
+  "relevant": [
+   "avery.white23@university.edu",
+   "camila.king33@university.edu",
+   "carter.hill38@university.edu",
+   "elena.r@cmu.edu",
+   "evelyn.wilson13@university.edu",
+   "lucas.rodriguez8@university.edu",
+   "michael.jackson18@university.edu",
+   "olivia.brown3@university.edu",
+   "theodore.lewis28@university.edu",
+   "zoey.baker43@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "CSS expert for dark mode",
+  "skill": "CSS",
+  "relevant": [
+   "avery.white23@university.edu",
+   "camila.king33@university.edu",
+   "carter.hill38@university.edu",
+   "elena.r@cmu.edu",
+   "evelyn.wilson13@university.edu",
+   "lucas.rodriguez8@university.edu",
+   "michael.jackson18@university.edu",
+   "olivia.brown3@university.edu",
+   "theodore.lewis28@university.edu",
+   "zoey.baker43@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "typed JavaScript developer",
+  "skill": "TypeScript",
+  "relevant": [
+   "alex.chen@mit.edu",
+   "avery.white23@university.edu",
+   "camila.king33@university.edu",
+   "carter.hill38@university.edu",
+   "evelyn.wilson13@university.edu",
+   "lucas.rodriguez8@university.edu",
+   "michael.jackson18@university.edu",
+   "olivia.brown3@university.edu",
+   "theodore.lewis28@university.edu",
+   "zoey.baker43@university.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "need TypeScript experience",
+  "skill": "TypeScript",
+  "relevant": [
+   "alex.chen@mit.edu",
+   "avery.white23@university.edu",
+   "camila.king33@university.edu",
+   "carter.hill38@university.edu",
+   "evelyn.wilson13@university.edu",
+   "lucas.rodriguez8@university.edu",
+   "michael.jackson18@university.edu",
+   "olivia.brown3@university.edu",
+   "theodore.lewis28@university.edu",
+   "zoey.baker43@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "server side JavaScript developer",
+  "skill": "Node.js",
+  "relevant": [
+   "abigail.thomas15@university.edu",
+   "alex.chen@mit.edu",
+   "ava.garcia5@university.edu",
+   "ella.sanchez25@university.edu",
+   "ethan.hernandez10@university.edu",
+   "jackson.lee20@university.edu",
+   "julian.green40@university.edu",
+   "liam.smith0@university.edu",
+   "penelope.scott35@university.edu",
+   "wyatt.walker30@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "need Node.js for the backend",
+  "skill": "Node.js",
+  "relevant": [
+   "abigail.thomas15@university.edu",
+   "alex.chen@mit.edu",
+   "ava.garcia5@university.edu",
+   "ella.sanchez25@university.edu",
+   "ethan.hernandez10@university.edu",
+   "jackson.lee20@university.edu",
+   "julian.green40@university.edu",
+   "liam.smith0@university.edu",
+   "penelope.scott35@university.edu",
+   "wyatt.walker30@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "train a deep learning model",
+  "skill": "PyTorch",
+  "relevant": [
+   "alexander.gonzalez12@university.edu",
+   "emily.moore17@university.edu",
+   "grayson.nelson42@university.edu",
+   "matthew.allen32@university.edu",
+   "noah.williams2@university.edu",
+   "riley.nguyen37@university.edu",
+   "s.rodriguez@stanford.edu",
+   "scarlett.ramirez27@university.edu",
+   "sebastian.thompson22@university.edu",
+   "sophia.davis7@university.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "need PyTorch experience for neural networks",
+  "skill": "PyTorch",
+  "relevant": [
+   "alexander.gonzalez12@university.edu",
+   "emily.moore17@university.edu",
+   "grayson.nelson42@university.edu",
+   "matthew.allen32@university.edu",
+   "noah.williams2@university.edu",
+   "riley.nguyen37@university.edu",
+   "s.rodriguez@stanford.edu",
+   "scarlett.ramirez27@university.edu",
+   "sebastian.thompson22@university.edu",
+   "sophia.davis7@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "connect an LLM to tools and prompts using LangChain",
+  "skill": "LangChain",
+  "relevant": [
+   "alexander.gonzalez12@university.edu",
+   "emily.moore17@university.edu",
+   "grayson.nelson42@university.edu",
+   "matthew.allen32@university.edu",
+   "noah.williams2@university.edu",
+   "riley.nguyen37@university.edu",
+   "s.rodriguez@stanford.edu",
+   "scarlett.ramirez27@university.edu",
+   "sebastian.thompson22@university.edu",
+   "sophia.davis7@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "LangChain developer wanted",
+  "skill": "LangChain",
+  "relevant": [
+   "alexander.gonzalez12@university.edu",
+   "emily.moore17@university.edu",
+   "grayson.nelson42@university.edu",
+   "matthew.allen32@university.edu",
+   "noah.williams2@university.edu",
+   "riley.nguyen37@university.edu",
+   "s.rodriguez@stanford.edu",
+   "scarlett.ramirez27@university.edu",
+   "sebastian.thompson22@university.edu",
+   "sophia.davis7@university.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "design a relational database schema",
+  "skill": "PostgreSQL",
+  "relevant": [
+   "abigail.thomas15@university.edu",
+   "ava.garcia5@university.edu",
+   "ella.sanchez25@university.edu",
+   "ethan.hernandez10@university.edu",
+   "jackson.lee20@university.edu",
+   "julian.green40@university.edu",
+   "liam.smith0@university.edu",
+   "marcus.vance@berkeley.edu",
+   "penelope.scott35@university.edu",
+   "wyatt.walker30@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "need a Postgres person",
+  "skill": "PostgreSQL",
+  "relevant": [
+   "abigail.thomas15@university.edu",
+   "ava.garcia5@university.edu",
+   "ella.sanchez25@university.edu",
+   "ethan.hernandez10@university.edu",
+   "jackson.lee20@university.edu",
+   "julian.green40@university.edu",
+   "liam.smith0@university.edu",
+   "marcus.vance@berkeley.edu",
+   "penelope.scott35@university.edu",
+   "wyatt.walker30@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "split our backend into independent services",
+  "skill": "Microservices",
+  "relevant": [
+   "asher.torres36@university.edu",
+   "benjamin.miller6@university.edu",
+   "chloe.young31@university.edu",
+   "daniel.taylor16@university.edu",
+   "emma.johnson1@university.edu",
+   "harper.lopez11@university.edu",
+   "marcus.vance@berkeley.edu",
+   "nora.adams41@university.edu",
+   "owen.clark26@university.edu",
+   "sofia.perez21@university.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "microservices architecture help",
+  "skill": "Microservices",
+  "relevant": [
+   "asher.torres36@university.edu",
+   "benjamin.miller6@university.edu",
+   "chloe.young31@university.edu",
+   "daniel.taylor16@university.edu",
+   "emma.johnson1@university.edu",
+   "harper.lopez11@university.edu",
+   "marcus.vance@berkeley.edu",
+   "nora.adams41@university.edu",
+   "owen.clark26@university.edu",
+   "sofia.perez21@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "create clickable prototypes in Figma",
+  "skill": "Figma",
+  "relevant": [
+   "elena.r@cmu.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "need mockups before we code",
+  "skill": "Figma",
+  "relevant": [
+   "elena.r@cmu.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "build a GraphQL API",
+  "skill": "GraphQL",
+  "relevant": [
+   "alex.chen@mit.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "utility first styling with Tailwind",
+  "skill": "Tailwind CSS",
+  "relevant": [
+   "alex.chen@mit.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "high performance systems programming in C++",
+  "skill": "C++",
+  "relevant": [
+   "marcus.vance@berkeley.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "store embeddings inside our SQL database",
+  "skill": "pgvector",
+  "relevant": [
+   "marcus.vance@berkeley.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "create reusable design tokens and a component library",
+  "skill": "Design Systems",
+  "relevant": [
+   "elena.r@cmu.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "React frontend person who also knows FastAPI",
+  "skill": "React or FastAPI",
+  "relevant": [
+   "abigail.thomas15@university.edu",
+   "alex.chen@mit.edu",
+   "asher.torres36@university.edu",
+   "ava.garcia5@university.edu",
+   "benjamin.miller6@university.edu",
+   "chloe.young31@university.edu",
+   "daniel.taylor16@university.edu",
+   "elena.r@cmu.edu",
+   "elizabeth.martin19@university.edu",
+   "ella.sanchez25@university.edu",
+   "emma.johnson1@university.edu",
+   "ethan.hernandez10@university.edu",
+   "grace.robinson29@university.edu",
+   "harper.lopez11@university.edu",
+   "henry.anderson14@university.edu",
+   "jack.harris24@university.edu",
+   "jackson.lee20@university.edu",
+   "james.jones4@university.edu",
+   "julian.green40@university.edu",
+   "layla.flores39@university.edu",
+   "liam.smith0@university.edu",
+   "luke.wright34@university.edu",
+   "mia.martinez9@university.edu",
+   "nora.adams41@university.edu",
+   "owen.clark26@university.edu",
+   "penelope.scott35@university.edu",
+   "s.rodriguez@stanford.edu",
+   "sofia.perez21@university.edu",
+   "wyatt.walker30@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "build a document chatbot and the agent behind it",
+  "skill": "RAG and LangGraph",
+  "relevant": [
+   "s.rodriguez@stanford.edu"
+  ],
+  "split": "test"
+ },
+ {
+  "query": "Python developer for text processing",
+  "skill": "Python and NLP",
+  "relevant": [
+   "s.rodriguez@stanford.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "interface designer who can also style it",
+  "skill": "UI/UX and CSS",
+  "relevant": [
+   "avery.white23@university.edu",
+   "camila.king33@university.edu",
+   "carter.hill38@university.edu",
+   "elena.r@cmu.edu",
+   "evelyn.wilson13@university.edu",
+   "lucas.rodriguez8@university.edu",
+   "michael.jackson18@university.edu",
+   "olivia.brown3@university.edu",
+   "theodore.lewis28@university.edu",
+   "zoey.baker43@university.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "agent workflow exposed through a web API",
+  "skill": "LangGraph and FastAPI",
+  "relevant": [
+   "elizabeth.martin19@university.edu",
+   "grace.robinson29@university.edu",
+   "henry.anderson14@university.edu",
+   "jack.harris24@university.edu",
+   "james.jones4@university.edu",
+   "layla.flores39@university.edu",
+   "luke.wright34@university.edu",
+   "mia.martinez9@university.edu",
+   "s.rodriguez@stanford.edu"
+  ],
+  "split": "dev"
+ },
+ {
+  "query": "Python plus retrieval augmented generation",
+  "skill": "Python and RAG",
+  "relevant": [
+   "s.rodriguez@stanford.edu"
+  ],
+  "split": "test"
+ }
+]
