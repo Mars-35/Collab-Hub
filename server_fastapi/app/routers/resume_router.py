@@ -28,7 +28,7 @@ def upload(file: UploadFile = File(...), user: User = Depends(get_current_user),
     if not chunks:
         raise HTTPException(status_code=400, detail="No text found in that PDF.")
     ingestion.store(user.id, chunks)
-    vocabulary = sorted({s for u in db.query(User).filter(User.role == "student") for s in u.skills or []})
+    vocabulary = sorted({s for u in db.query(User).filter(User.role != "recruiter") for s in u.skills or []})
     return {"suggested": ingestion.suggest_skills(chunks, vocabulary)}
 
 

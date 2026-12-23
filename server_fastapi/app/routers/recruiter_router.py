@@ -21,7 +21,7 @@ def scout_candidates(
 ):
     if current_user.role != "recruiter":
         raise HTTPException(status_code=403, detail="Recruiter account required.")
-    students = db.query(User).filter(User.role == "student").all()
+    students = db.query(User).filter(User.role != "recruiter").all()
     projects = db.query(Project).all()
     endorsements = db.query(Endorsement).all()
 

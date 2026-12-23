@@ -18,3 +18,4 @@ pytest-asyncio
 rank-bm25==0.2.2
 fastembed>=0.4
 pypdf>=4
+streamlit

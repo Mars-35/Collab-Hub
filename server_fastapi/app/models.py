@@ -14,6 +14,7 @@ class User(Base):
     major = Column(String(128), default="Computer Science", nullable=False)
     university = Column(String(128), default="University", nullable=False)
     skills = Column(JSON, default=list, nullable=False)
+    interests = Column(JSON, default=list, nullable=False)
     availability = Column(String(64), default="Available", nullable=False)
     bio = Column(Text, default="", nullable=False)
     avatar_url = Column(String(512), nullable=True)
@@ -70,3 +71,20 @@ class JoinRequest(Base):
     id = Column(Integer, primary_key=True)
     project_id = Column(Integer, ForeignKey("projects.id"), index=True, nullable=False)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+
+
+class Notification(Base):
+    __tablename__ = "notifications"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    recipient_id = Column(Integer, ForeignKey("users.id"), index=True, nullable=False)
+    sender_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    sender_name = Column(String(255), default="CollabHub", nullable=False)
+    project_id = Column(Integer, ForeignKey("projects.id"), nullable=True)
+    project_title = Column(String(255), nullable=True)
+    notif_type = Column(String(32), default="invite", nullable=False)  # invite | project_match | join_request | update
+    role_suggested = Column(String(128), nullable=True)
+    message = Column(Text, default="", nullable=False)
+    status = Column(String(32), default="pending", nullable=False)  # pending | accepted | declined | info
+    is_read = Column(Integer, default=0, nullable=False)  # 0 unread | 1 read
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)

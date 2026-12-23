@@ -190,7 +190,7 @@ def seed_database(db: Session) -> None:
 
 
 def _ensure_vector_index(db: Session) -> None:
-    students = db.query(User).filter(User.role == "student").all()
+    students = db.query(User).filter(User.role != "recruiter").all()
     payload = [
         {
             "id": u.id,

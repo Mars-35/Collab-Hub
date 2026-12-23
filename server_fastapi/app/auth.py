@@ -35,12 +35,16 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
         return False
 
 
-def validate_edu_email(email: str, role: str) -> bool:
+ALLOWED_ROLES = {"student", "graduate", "job_seeker", "professional", "user", "builder", "recruiter"}
+
+
+def validate_email_address(email: str) -> bool:
+    """Allow any valid-looking email (students, graduates, job seekers, professionals, recruiters)."""
     email_clean = email.strip().lower()
-    domain = email_clean.rsplit("@", 1)[-1]
-    if role.lower() == "student" and not domain.endswith((".edu", ".edu.in", ".ac.in")):
+    if "@" not in email_clean:
         return False
-    return True
+    local, domain = email_clean.rsplit("@", 1)
+    return bool(local and "." in domain and not domain.startswith(".") and not domain.endswith("."))
 
 
 def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:

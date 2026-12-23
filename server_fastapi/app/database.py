@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 load_dotenv()
@@ -41,6 +41,16 @@ Base = declarative_base()
 def init_db() -> None:
     from app import models  # noqa: F401 — register ORM models
     Base.metadata.create_all(bind=engine)
+    try:
+        insp = inspect(engine)
+        if "users" in insp.get_table_names():
+            cols = {c["name"] for c in insp.get_columns("users")}
+            if "interests" not in cols:
+                col_def = "JSONB DEFAULT '[]'::jsonb" if engine.dialect.name == "postgresql" else "TEXT DEFAULT '[]'"
+                with engine.begin() as conn:
+                    conn.execute(text(f"ALTER TABLE users ADD COLUMN interests {col_def};"))
+    except Exception as e:
+        print(f"Schema sync notice: {e}")
     label = "SQLite" if is_sqlite else engine.dialect.name
     print(f"Database initialized ({label}).")
 

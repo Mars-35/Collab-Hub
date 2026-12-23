@@ -10,6 +10,7 @@ class UserRegister(BaseModel):
     major: str = "Computer Science"
     university: str = "University"
     skills: List[str] = []
+    interests: List[str] = []
     availability: str = "Available"
     bio: str = ""
 
@@ -29,6 +30,7 @@ class UserUpdate(BaseModel):
     major: Optional[str] = None
     university: Optional[str] = None
     skills: Optional[List[str]] = None
+    interests: Optional[List[str]] = None
     availability: Optional[str] = None
     bio: Optional[str] = None
 
@@ -41,6 +43,7 @@ class UserOut(BaseModel):
     major: str
     university: str
     skills: List[str]
+    interests: List[str] = []
     availability: str
     bio: str
     created_at: str
@@ -132,6 +135,7 @@ class CandidateMatch(BaseModel):
     major: str
     university: str
     skills: List[str]
+    interests: List[str] = []
     availability: str
     similarity_score: float
     skill_overlap: List[str]

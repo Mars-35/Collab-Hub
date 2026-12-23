@@ -2,10 +2,11 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.auth import (
+    ALLOWED_ROLES,
     create_access_token,
     get_current_user,
     get_password_hash,
-    validate_edu_email,
+    validate_email_address,
     verify_password,
 )
 from app.database import get_db
@@ -25,6 +26,7 @@ def _user_dict(u: User) -> dict:
         "major": u.major,
         "university": u.university,
         "skills": u.skills or [],
+        "interests": u.interests or [],
         "availability": u.availability,
         "bio": u.bio,
     }
@@ -32,10 +34,17 @@ def _user_dict(u: User) -> dict:
 
 @router.post("/register", response_model=TokenResponse)
 def register(user_in: UserRegister, db: Session = Depends(get_db)):
-    if not validate_edu_email(user_in.email, user_in.role):
+    if not validate_email_address(user_in.email):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Registration Failed: Student profiles require a valid '.edu' institutional email address.",
+            detail="Please enter a valid email address.",
+        )
+
+    role_clean = user_in.role.strip().lower()
+    if role_clean not in ALLOWED_ROLES:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid role selected.",
         )
 
     email_clean = user_in.email.strip().lower()
@@ -49,10 +58,11 @@ def register(user_in: UserRegister, db: Session = Depends(get_db)):
         email=email_clean,
         password_hash=get_password_hash(user_in.password),
         full_name=user_in.full_name.strip(),
-        role=user_in.role.lower(),
+        role=role_clean,
         major=user_in.major.strip(),
         university=user_in.university.strip(),
         skills=user_in.skills,
+        interests=user_in.interests,
         availability=user_in.availability,
         bio=user_in.bio,
     )
@@ -60,7 +70,7 @@ def register(user_in: UserRegister, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(user)
 
-    if user.role == "student":
+    if user.role != "recruiter":
         upsert_student_vector(_user_dict(user))
 
     token = create_access_token(data={"sub": str(user.id), "email": user.email, "role": user.role})
@@ -88,6 +98,7 @@ def get_me(current_user: User = Depends(get_current_user), db: Session = Depends
         major=current_user.major,
         university=current_user.university,
         skills=current_user.skills or [],
+        interests=current_user.interests or [],
         availability=current_user.availability,
         bio=current_user.bio,
         created_at=current_user.created_at.isoformat(),

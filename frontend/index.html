@@ -1,387 +1,871 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CollabHub — AI Student Teammate Platform</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css?v=1" />
-  </head>
-  <body>
-    <div class="app">
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <div class="brand">
-          <div class="brand-icon">⚡</div>
-          <div>
-            <div class="brand-name">CollabHub</div>
-            <div class="brand-sub">GenAI &amp; Agentic</div>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CollabHub — Find Your Next Project Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=14" />
+</head>
+
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb--gold"></div>
+    <div class="orb orb--cyan"></div>
+    <div class="orb orb--violet"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="app">
+    <!-- Sticky Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">CollabHub</div>
+          <div class="brand-sub">Build Together</div>
+        </div>
+      </div>
+
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" id="nav-links">
+        <button class="nav-btn active" data-view="dashboard">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="2" />
+            <rect x="14" y="3" width="7" height="5" rx="2" />
+            <rect x="14" y="12" width="7" height="9" rx="2" />
+            <rect x="3" y="16" width="7" height="5" rx="2" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-btn" data-view="matchmaker">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z" />
+          </svg>
+          <span>Find Teammates</span>
+        </button>
+        <button class="nav-btn" data-view="projects">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+          </svg>
+          <span>Projects</span>
+        </button>
+        <button class="nav-btn" data-view="endorsements">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6" />
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+          </svg>
+          <span>Endorsements</span>
+        </button>
+        <button class="nav-btn" data-view="leaderboard" id="nav-leaderboard">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+            <path d="M4 22h16" />
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+          </svg>
+          <span>Leaderboard</span>
+        </button>
+        <button class="nav-btn hidden" data-view="recruiter" id="nav-recruiter">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span>Recruiter Scout</span>
+        </button>
+        <button class="nav-btn" data-view="messages">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Messages</span>
+        </button>
+        <button class="nav-btn" data-view="assistant">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z" />
+          </svg>
+          <span>AI Assistant</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="user-box" class="user-box hidden">
+          <div class="user-head clickable-person" id="my-profile-trigger" role="button" tabindex="0"
+            title="View your profile">
+            <div class="avatar avatar--gold" id="sidebar-user-avatar">AC</div>
+            <div class="user-meta">
+              <div class="user-name" id="sidebar-user-name"></div>
+              <div class="user-role" id="sidebar-user-role"></div>
+            </div>
+          </div>
+          <div class="user-actions">
+            <button id="edit-profile-btn" class="btn btn-secondary btn-sm btn-full" type="button">Profile &amp; Settings</button>
+            <button id="logout-btn" class="btn btn-secondary btn-sm btn-full" type="button">Sign Out</button>
           </div>
         </div>
+        <button id="open-auth-btn" class="btn btn-primary btn-sm btn-full">Sign In / Register</button>
+      </div>
+    </aside>
 
-        <nav class="nav" id="nav-links">
-          <button class="nav-btn active" data-view="dashboard">🏠 Dashboard</button>
-          <button class="nav-btn" data-view="matchmaker">🤖 AI Matchmaker</button>
-          <button class="nav-btn" data-view="projects">📁 Projects</button>
-          <button class="nav-btn" data-view="endorsements">🏅 Endorsements</button>
-          <button class="nav-btn" data-view="recruiter">🔎 Recruiter Scout</button>
-          <button class="nav-btn" data-view="messages">💬 Messages</button>
-        </nav>
-
-        <div class="sidebar-footer">
-          <div id="user-box" class="user-box hidden">
-            <div class="user-name" id="sidebar-user-name"></div>
-            <div class="user-role" id="sidebar-user-role"></div>
-            <button id="logout-btn" class="btn btn-secondary btn-sm btn-full">Sign Out</button>
-          </div>
-          <button id="open-auth-btn" class="btn btn-primary btn-sm btn-full">Sign In / Register</button>
+    <!-- Main Content -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Dashboard</h1>
+          <p class="subtitle" id="page-subtitle">
+            Discover teammates, ship real projects, and earn verified skill endorsements.
+          </p>
         </div>
-      </aside>
+        <div class="topbar-actions">
+          <div class="notif-wrap">
+            <button id="notif-btn" class="bell-btn" type="button" aria-label="Notifications">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+              </svg>
+              <span id="notif-badge" class="notif-badge hidden">0</span>
+            </button>
 
-      <!-- Main Content -->
-      <main class="main">
-        <header class="topbar">
-          <div>
-            <h1 id="page-title">Dashboard</h1>
-            <p class="subtitle" id="page-subtitle">
-              Real vector search, grounded RAG matching, and a LangGraph team-builder agent.
+            <div id="notif-panel" class="notif-panel hidden" role="dialog" aria-label="Notifications">
+              <div class="notif-head">
+                <strong>Notifications</strong>
+                <button id="notif-read-all" class="btn-link" type="button">Mark all read</button>
+              </div>
+              <div class="notif-tabs">
+                <button class="notif-tab active" data-notif-filter="all" type="button">All</button>
+                <button class="notif-tab" data-notif-filter="invite" type="button">Invites</button>
+                <button class="notif-tab" data-notif-filter="project_match" type="button">Matches</button>
+              </div>
+              <div id="notif-list" class="notif-list">
+                <p class="muted" style="margin: 12px 0; text-align: center;">Sign in to view notifications.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+
+      <!-- View: Dashboard -->
+      <section id="view-dashboard" class="view">
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="eyebrow">Open Collaboration Network</span>
+            <h2>Find the right team. Ship real work.</h2>
+            <p>
+              Whether you're a student, recent graduate, job seeker, or career switcher — match
+              with people who share your target field, build real projects, and earn peer endorsements.
             </p>
-          </div>
-          <span class="badge">LIVE · ChromaDB + LangGraph</span>
-        </header>
-
-        <div id="toast" class="toast hidden" role="status"></div>
-
-        <!-- View: Dashboard -->
-        <section id="view-dashboard" class="view">
-          <div class="stats-grid">
-            <div class="card stat-card">
-              <div class="stat-label">Verified Students</div>
-              <div class="stat-value" id="stat-students">--</div>
-            </div>
-            <div class="card stat-card">
-              <div class="stat-label">Active Projects</div>
-              <div class="stat-value" id="stat-projects">--</div>
-            </div>
-            <div class="card stat-card">
-              <div class="stat-label">Completed (Proof-of-Work)</div>
-              <div class="stat-value" id="stat-completed">--</div>
-            </div>
-            <div class="card stat-card">
-              <div class="stat-label">Vector Engine</div>
-              <div class="stat-value stat-value--sm">384-D</div>
-              <div class="stat-hint">ChromaDB · MiniLM</div>
-            </div>
-          </div>
-
-          <div class="grid-two">
-            <div class="card">
-              <h2>Quick Actions</h2>
-              <p class="muted">
-                Describe any project idea and let CollabHub's RAG Matchmaker or 4-node LangGraph
-                Agent assemble a balanced team backed by verified endorsements.
-              </p>
-              <div class="action-row">
-                <button class="btn btn-primary" data-jump="matchmaker">Launch AI Matchmaker</button>
-                <button class="btn btn-secondary" data-jump="projects">Browse Projects</button>
-              </div>
-            </div>
-
-            <div class="card">
-              <h2>Top Verified Builders</h2>
-              <div id="top-builders" class="list"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- View: AI Matchmaker & LangGraph Team Builder -->
-        <section id="view-matchmaker" class="view hidden">
-          <div class="tabs">
-            <button class="tab-btn active" data-mode="rag">RAG Semantic Match</button>
-            <button class="tab-btn" data-mode="agent">LangGraph Team Builder</button>
-          </div>
-
-          <!-- RAG Match Form -->
-          <div id="panel-rag" class="card">
-            <h2>RAG Semantic Teammate Match</h2>
-            <form id="rag-form" class="form">
-              <label>
-                Project description
-                <textarea
-                  id="rag-desc"
-                  rows="3"
-                  placeholder="Build a RAG study assistant with FastAPI backend, ChromaDB vectors, and a clean web UI..."
-                  required
-                ></textarea>
+            <div class="action-row">
+              <button class="btn btn-primary" data-jump="matchmaker">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path
+                    d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z" />
+                </svg>
+                Find Teammates
+              </button>
+              <button class="btn btn-secondary" data-jump="projects">Browse Projects</button>
+              <label class="btn btn-secondary" style="flex-direction:row;cursor:pointer;color:var(--text);">
+                <span>Upload Resume (PDF)</span>
+                <input id="resume-file" type="file" accept="application/pdf" style="display:none;" />
               </label>
-              <div class="form-row">
-                <label>
-                  Required skills (comma-separated)
-                  <input id="rag-skills" type="text" placeholder="Python, FastAPI, RAG, React" />
-                </label>
-                <label>
-                  Top K matches
-                  <input id="rag-topk" type="number" min="1" max="10" value="5" />
-                </label>
+            </div>
+          </div>
+          <div class="hero-metrics">
+            <div class="mini-metric">
+              <span class="mono-num">Open</span>
+              <span>All Backgrounds</span>
+            </div>
+            <div class="mini-metric">
+              <span class="mono-num">Instant</span>
+              <span>Team Matching</span>
+            </div>
+            <div class="mini-metric">
+              <span class="mono-num">Proof</span>
+              <span>Earned Skills</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Active Builders</span>
+              <span class="stat-ico stat-ico--gold">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-value" id="stat-students">--</div>
+            <div class="stat-hint">Students, grads &amp; job seekers</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Active Projects</span>
+              <span class="stat-ico stat-ico--cyan">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-value" id="stat-projects">--</div>
+            <div class="stat-hint">Recruiting &amp; in progress</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Completed Builds</span>
+              <span class="stat-ico stat-ico--green">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-value" id="stat-completed">--</div>
+            <div class="stat-hint">Endorsements unlocked</div>
+          </div>
+
+          <div class="card stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Skill Trust</span>
+              <span class="stat-ico stat-ico--violet">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              </span>
+            </div>
+            <div class="stat-value stat-value--sm">100%</div>
+            <div class="stat-hint">Backed by finished builds</div>
+          </div>
+        </div>
+
+        <div class="grid-two">
+          <div class="card">
+            <div class="section-head">
+              <h2>Top Verified Builders</h2>
+              <button class="btn-link" id="dash-view-all-btn" data-jump="leaderboard">View leaderboard →</button>
+            </div>
+            <div id="top-builders" class="list"></div>
+          </div>
+
+          <div class="card">
+            <h2>How It Works</h2>
+            <div class="feature-list">
+              <div class="feature-row">
+                <span class="feature-dot feature-dot--gold"></span>
+                <div>
+                  <strong>Smart Teammate Matching</strong>
+                  <p>Describe your project idea and get ranked candidates tailored to the skills you need.</p>
+                </div>
               </div>
+              <div class="feature-row">
+                <span class="feature-dot feature-dot--cyan"></span>
+                <div>
+                  <strong>Instant Skill Import</strong>
+                  <p>Upload a PDF resume in the assistant to pull your key skills right into your profile.</p>
+                </div>
+              </div>
+              <div class="feature-row">
+                <span class="feature-dot feature-dot--green"></span>
+                <div>
+                  <strong>Trusted Proof-of-Work</strong>
+                  <p>Endorsements unlock only after teammates actually ship a project together.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: AI Matchmaker & LangGraph Team Builder -->
+      <section id="view-matchmaker" class="view hidden">
+        <div class="tabs">
+          <button class="tab-btn active" data-mode="rag">Smart Match</button>
+          <button class="tab-btn" data-mode="agent">Auto Team Builder</button>
+        </div>
+
+        <!-- Smart Match Form -->
+        <div id="panel-rag" class="card">
+          <div class="card-header">
+            <div>
+              <h2>Smart Match</h2>
+              <p class="muted">Find students whose experience, skills, and finished projects best fit your idea.</p>
+            </div>
+          </div>
+          <form id="rag-form" class="form">
+            <label>
+              Project description
+              <textarea id="rag-desc" rows="3"
+                placeholder="Build a campus study assistant with a clean web dashboard and smart search..."
+                required></textarea>
+            </label>
+            <div class="form-row">
+              <label>
+                Required skills (comma-separated)
+                <input id="rag-skills" type="text" placeholder="Python, React, Design" />
+              </label>
+              <label style="max-width: 180px;">
+                Matches to show
+                <input id="rag-topk" type="number" min="1" max="10" value="5" />
+              </label>
+            </div>
+            <div class="form-footer">
               <label class="checkbox-label">
                 <input id="rag-use-llm" type="checkbox" checked />
-                Use LLM (Groq / OpenAI) for grounded RAG explanations
+                <span>Include detailed fit summaries</span>
               </label>
-              <button type="submit" class="btn btn-primary" id="rag-submit-btn">Find Best Teammates</button>
-            </form>
-            <div id="rag-meta" class="meta-bar hidden"></div>
-            <div id="rag-results" class="results-grid"></div>
+              <button type="submit" class="btn btn-primary" id="rag-submit-btn">Find Matches</button>
+            </div>
+          </form>
+          <div id="rag-meta" class="meta-bar hidden"></div>
+          <div id="rag-results" class="results-grid"></div>
+        </div>
+
+        <!-- Auto Team Builder Form -->
+        <div id="panel-agent" class="card hidden">
+          <div class="card-header">
+            <div>
+              <h2>Auto Team Builder</h2>
+              <p class="muted">
+                Tell us what you're building and we'll assemble a balanced squad, spot skill gaps,
+                and write a ready-to-send invite message.
+              </p>
+            </div>
           </div>
-
-          <!-- LangGraph Agent Form -->
-          <div id="panel-agent" class="card hidden">
-            <h2>LangGraph 4-Node AI Team Builder</h2>
-            <p class="muted">
-              Parses your idea into roles → searches ChromaDB → ranks by availability &amp; verified
-              endorsements (retries once if incomplete) → drafts a grounded invite message.
-            </p>
-            <form id="agent-form" class="form">
+          <form id="agent-form" class="form">
+            <label>
+              Project idea
+              <textarea id="agent-desc" rows="3"
+                placeholder="Create a hackathon app that tracks campus energy usage with forecasts and a live dashboard..."
+                required></textarea>
+            </label>
+            <div class="form-row">
               <label>
-                Project idea
-                <textarea
-                  id="agent-desc"
-                  rows="3"
-                  placeholder="Create an AI hackathon app that monitors campus energy usage with ML predictions and a dashboard..."
-                  required
-                ></textarea>
+                Preferred skills (optional, comma-separated)
+                <input id="agent-skills" type="text" placeholder="Python, React, UI/UX" />
               </label>
-              <div class="form-row">
-                <label>
-                  Preferred skills (optional, comma-separated)
-                  <input id="agent-skills" type="text" placeholder="Python, React, UI/UX" />
-                </label>
-                <label>
-                  Team size
-                  <input id="agent-size" type="number" min="2" max="6" value="3" />
-                </label>
-              </div>
-              <button type="submit" class="btn btn-primary" id="agent-submit-btn">Build Team with Agent</button>
-            </form>
+              <label style="max-width: 180px;">
+                Team size
+                <input id="agent-size" type="number" min="2" max="6" value="3" />
+              </label>
+            </div>
+            <div class="form-footer">
+              <span></span>
+              <button type="submit" class="btn btn-primary" id="agent-submit-btn">Build My Team</button>
+            </div>
+          </form>
 
-            <div id="agent-output" class="hidden">
-              <div class="subcard">
-                <h3>Agent Execution Trace</h3>
-                <ol id="agent-trace" class="trace-list"></ol>
-                <div id="agent-badges" class="tags"></div>
+          <div id="agent-output" class="hidden">
+            <div class="subcard">
+              <div class="subcard-head">
+                <h3>How We Picked This Team</h3>
+                <button id="invite-team-btn" type="button" class="btn btn-primary btn-sm">Invite Whole Team</button>
               </div>
-              <div id="agent-team" class="results-grid"></div>
-              <div class="subcard">
-                <h3>Overall Skill Gaps</h3>
+              <ol id="agent-trace" class="trace-list"></ol>
+              <div id="agent-badges" class="tags"></div>
+            </div>
+            <div id="agent-team" class="results-grid"></div>
+            <div class="grid-two" style="margin-top: 16px;">
+              <div class="subcard" style="margin-top: 0;">
+                <h3>Open Skill Gaps</h3>
                 <div id="agent-gaps" class="tags"></div>
               </div>
-              <div class="subcard">
+              <div class="subcard" style="margin-top: 0;">
                 <div class="subcard-head">
-                  <h3>Draft Invite Message</h3>
+                  <h3>Ready-to-Send Invite</h3>
                   <button id="copy-invite-btn" class="btn btn-secondary btn-sm">Copy</button>
                 </div>
                 <p id="agent-invite" class="invite-box"></p>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- View: Projects -->
-        <section id="view-projects" class="view hidden">
-          <div class="card">
-            <h2>Create New Project</h2>
-            <form id="project-form" class="form">
-              <div class="form-row">
-                <label>
-                  Project title
-                  <input id="proj-title" type="text" placeholder="AI Resume Reviewer" required />
-                </label>
-                <label>
-                  Domain
-                  <select id="proj-domain">
-                    <option>AI/ML</option>
-                    <option>Web Dev</option>
-                    <option>Data Science</option>
-                    <option>Cloud / DevOps</option>
-                    <option>Design</option>
-                  </select>
-                </label>
-                <label>
-                  Team size
-                  <input id="proj-size" type="number" min="2" max="10" value="4" />
-                </label>
-              </div>
+      <!-- View: Projects -->
+      <section id="view-projects" class="view hidden">
+        <div class="card">
+          <h2>Create New Project</h2>
+          <form id="project-form" class="form">
+            <div class="form-row">
               <label>
-                Description
-                <textarea id="proj-desc" rows="2" placeholder="Describe goals and deliverables..." required></textarea>
+                Project title
+                <input id="proj-title" type="text" placeholder="AI Resume Reviewer" required />
               </label>
               <label>
+                Domain
+                <select id="proj-domain">
+                  <option>AI/ML</option>
+                  <option>Web Dev</option>
+                  <option>Data Science</option>
+                  <option>Cloud / DevOps</option>
+                  <option>Design</option>
+                </select>
+              </label>
+              <label style="max-width: 140px;">
+                Team size
+                <input id="proj-size" type="number" min="2" max="10" value="4" />
+              </label>
+            </div>
+            <label>
+              Description
+              <textarea id="proj-desc" rows="2" placeholder="Describe goals and deliverables..." required></textarea>
+            </label>
+            <div class="form-footer">
+              <label style="flex: 1;">
                 Required skills (comma-separated)
                 <input id="proj-skills" type="text" placeholder="Python, FastAPI, React" />
               </label>
-              <button type="submit" class="btn btn-primary">Create Project</button>
-            </form>
-          </div>
-
-          <div class="card">
-            <div class="section-head">
-              <h2>Projects Board</h2>
-              <select id="proj-filter-status" class="inline-select">
-                <option value="">All Statuses</option>
-                <option value="Recruiting">Recruiting</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Completed">Completed</option>
-              </select>
+              <button type="submit" class="btn btn-primary" style="align-self: flex-end;">Create Project</button>
             </div>
-            <div id="projects-list" class="results-grid"></div>
-          </div>
-        </section>
-
-        <!-- View: Endorsements -->
-        <section id="view-endorsements" class="view hidden">
-          <div class="grid-two">
-            <div class="card">
-              <h2>Give Verified Endorsement</h2>
-              <p class="muted">
-                Proof-of-Work rule: endorsements are unlocked <strong>only</strong> after a shared
-                project is marked <strong>Completed</strong>.
-              </p>
-              <form id="endorse-form" class="form">
-                <label>
-                  Completed project
-                  <select id="end-project" required></select>
-                </label>
-                <label>
-                  Teammate to endorse
-                  <select id="end-recipient" required></select>
-                </label>
-                <label>
-                  Skill endorsed
-                  <input id="end-skill" type="text" placeholder="RAG, FastAPI, React..." required />
-                </label>
-                <label>
-                  Comment
-                  <textarea id="end-comment" rows="2" placeholder="Specific contribution on this project..."></textarea>
-                </label>
-                <button type="submit" class="btn btn-primary">Submit Endorsement</button>
-              </form>
-            </div>
-
-            <div class="card">
-              <h2>Your Verified Endorsements</h2>
-              <div id="my-endorsements" class="list"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- View: Recruiter Scout -->
-        <section id="view-recruiter" class="view hidden">
-          <div class="card">
-            <div class="section-head">
-              <h2>Recruiter Talent Scout</h2>
-              <div class="filter-bar">
-                <input id="scout-skill" type="text" placeholder="Filter by skill (e.g. RAG)" />
-                <input id="scout-min-end" type="number" min="0" value="0" style="width: 110px" />
-                <button id="scout-btn" class="btn btn-primary btn-sm">Filter</button>
-              </div>
-            </div>
-            <p class="muted">Student emails are masked by default for privacy.</p>
-            <div class="table-wrap">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th>Student</th>
-                    <th>Email (Masked)</th>
-                    <th>University</th>
-                    <th>Skills</th>
-                    <th>Endorsements</th>
-                    <th>Completed</th>
-                    <th>Success Rate</th>
-                  </tr>
-                </thead>
-                <tbody id="scout-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- View: Messaging -->
-        <section id="view-messages" class="view hidden">
-          <div class="card">
-            <h2>Workspace Chat (Guardrail Protected)</h2>
-            <p class="muted">
-              Messages pass a safety guardrail that blocks spam, toxic language, and prompt-injection attempts.
-            </p>
-            <div id="messages-list" class="chat-box"></div>
-            <form id="message-form" class="chat-form">
-              <input id="msg-input" type="text" placeholder="Write a message to the workspace..." required />
-              <button type="submit" class="btn btn-primary">Send</button>
-            </form>
-            <p id="msg-error" class="error-text hidden"></p>
-          </div>
-        </section>
-      </main>
-    </div>
-
-    <!-- Auth Modal -->
-    <div id="auth-modal" class="modal hidden" aria-modal="true" role="dialog">
-      <div class="modal-card">
-        <div class="section-head">
-          <h2 id="auth-modal-title">Sign In</h2>
-          <button id="close-auth-btn" class="btn-icon" aria-label="Close">✕</button>
-        </div>
-        <div class="tabs">
-          <button class="tab-btn active" data-auth="login">Sign In</button>
-          <button class="tab-btn" data-auth="register">Register</button>
+          </form>
         </div>
 
-        <form id="login-form" class="form">
-          <label>Email <input id="login-email" type="email" required /></label>
-          <label>Password <input id="login-password" type="password" required /></label>
-          <button type="submit" class="btn btn-primary">Sign In</button>
-          <div class="demo-row">
-            <button type="button" id="demo-student-btn" class="btn btn-secondary btn-sm">Demo Student</button>
-            <button type="button" id="demo-recruiter-btn" class="btn btn-secondary btn-sm">Demo Recruiter</button>
-          </div>
-        </form>
-
-        <form id="register-form" class="form hidden">
-          <label>Full name <input id="reg-name" type="text" required /></label>
-          <label>
-            Role
-            <select id="reg-role">
-              <option value="student">Student (.edu email required)</option>
-              <option value="recruiter">Recruiter</option>
+        <div class="card">
+          <div class="section-head">
+            <h2>Projects Board</h2>
+            <select id="proj-filter-status" class="inline-select">
+              <option value="">All Statuses</option>
+              <option value="Recruiting">Recruiting</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
             </select>
-          </label>
-          <label>Email <input id="reg-email" type="email" placeholder="you@university.edu" required /></label>
-          <label>Password <input id="reg-password" type="password" minlength="6" required /></label>
-          <div class="form-row">
-            <label>Major <input id="reg-major" type="text" value="Computer Science" /></label>
-            <label>University <input id="reg-uni" type="text" value="MIT" /></label>
           </div>
-          <label>Skills (comma-separated) <input id="reg-skills" type="text" placeholder="Python, React, RAG" /></label>
-          <button type="submit" class="btn btn-primary">Create Account</button>
-        </form>
-        <p id="auth-error" class="error-text hidden"></p>
+          <div id="projects-list" class="results-grid"></div>
+        </div>
+      </section>
+
+      <!-- View: Endorsements -->
+      <section id="view-endorsements" class="view hidden">
+        <div class="grid-two">
+          <div class="card">
+            <h2>Give Verified Endorsement</h2>
+            <p class="muted">
+              Proof-of-Work rule: endorsements are unlocked <strong>only</strong> after a shared
+              project is marked <strong>Completed</strong>.
+            </p>
+            <form id="endorse-form" class="form">
+              <label>
+                Completed project
+                <select id="end-project" required></select>
+              </label>
+              <label>
+                Teammate to endorse
+                <select id="end-recipient" required></select>
+              </label>
+              <label>
+                Skill endorsed
+                <input id="end-skill" type="text" placeholder="RAG, FastAPI, React..." required />
+              </label>
+              <label>
+                Comment
+                <textarea id="end-comment" rows="2" placeholder="Specific contribution on this project..."></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary">Submit Endorsement</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Your Verified Endorsements</h2>
+            <div id="my-endorsements" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Leaderboard (for Users) -->
+      <section id="view-leaderboard" class="view hidden">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 style="margin-bottom: 4px;">Community Leaderboard</h2>
+              <p class="muted" style="margin: 0;">
+                Ranked by Proof-of-Work score: <strong>+15</strong> completed build · <strong>+10</strong> verified
+                endorsement · <strong>+3</strong> active project.
+              </p>
+            </div>
+          </div>
+          <div id="leaderboard-podium" class="podium-grid"></div>
+          <div class="table-wrap" style="margin-top: 18px;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Builder</th>
+                  <th>Status</th>
+                  <th>Field</th>
+                  <th>Completed</th>
+                  <th>Endorsements</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Recruiter Scout (Recruiters only) -->
+      <section id="view-recruiter" class="view hidden">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 style="margin-bottom: 4px;">Recruiter Talent Scout</h2>
+              <p class="muted" style="margin: 0;">Verified proof-of-work records with privacy-masked student emails.
+              </p>
+            </div>
+            <div class="filter-bar" style="margin: 0;">
+              <input id="scout-skill" type="text" placeholder="Filter by skill (e.g. RAG)" />
+              <input id="scout-min-end" type="number" min="0" value="0" style="width: 96px"
+                aria-label="Minimum endorsements" />
+              <button id="scout-btn" class="btn btn-primary btn-sm">Filter</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Email (Masked)</th>
+                  <th>University</th>
+                  <th>Skills</th>
+                  <th>Endorsements</th>
+                  <th>Completed</th>
+                  <th>Success Rate</th>
+                </tr>
+              </thead>
+              <tbody id="scout-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Messaging -->
+      <section id="view-messages" class="view hidden">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2 style="margin-bottom: 4px;">Workspace Chat</h2>
+              <p class="muted" style="margin: 0;">
+                Connect with your team in a moderated, spam-free workspace.
+              </p>
+            </div>
+            <span class="tag tag-ok">Safe Chat</span>
+          </div>
+          <div id="messages-list" class="chat-box"></div>
+          <form id="message-form" class="chat-form">
+            <input id="msg-input" type="text" placeholder="Write a message to the workspace..." required />
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+          <p id="msg-error" class="error-text hidden"></p>
+        </div>
+      </section>
+      <!-- View: AI Assistant (Streamlit + LangChain feature tab) -->
+      <section id="view-assistant" class="view hidden">
+        <iframe
+          id="assistant-iframe"
+          title="CollabHub AI Assistant"
+          class="assistant-frame"
+          data-src="http://127.0.0.1:8501/?embedded=true"
+          allow="clipboard-read; clipboard-write"
+        ></iframe>
+      </section>
+    </main>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal hidden" aria-modal="true" role="dialog">
+    <div class="modal-card">
+      <div class="section-head">
+        <h2 id="auth-modal-title" style="margin: 0;">Sign In</h2>
+        <button id="close-auth-btn" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+      <div class="tabs tabs--full">
+        <button class="tab-btn active" data-auth="login">Sign In</button>
+        <button class="tab-btn" data-auth="register">Register</button>
+      </div>
+
+      <form id="login-form" class="form">
+        <label>Email <input id="login-email" type="email" placeholder="alex.chen@mit.edu" required /></label>
+        <label>Password <input id="login-password" type="password" placeholder="••••••••" required /></label>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        <div class="demo-divider"><span>Quick Demo Accounts</span></div>
+        <div class="demo-row">
+          <button type="button" id="demo-student-btn" class="btn btn-secondary btn-sm">Demo User</button>
+          <button type="button" id="demo-recruiter-btn" class="btn btn-secondary btn-sm">Demo Recruiter</button>
+        </div>
+      </form>
+
+      <form id="register-form" class="form hidden">
+        <label>Full name <input id="reg-name" type="text" placeholder="Jane Doe" required /></label>
+        <label>
+          Status / Role
+          <select id="reg-role">
+            <option value="student">Student</option>
+            <option value="graduate">Recent Graduate</option>
+            <option value="job_seeker">Job Seeker / Career Switcher</option>
+            <option value="professional">Working Professional</option>
+            <option value="user">Independent Builder / User</option>
+            <option value="recruiter">Recruiter / Hiring</option>
+          </select>
+        </label>
+        <label>Email <input id="reg-email" type="email" placeholder="you@gmail.com" required /></label>
+        <label>Password <input id="reg-password" type="password" minlength="6" placeholder="Min 6 characters"
+            required /></label>
+        <div class="form-row">
+          <label>Field / Major <input id="reg-major" type="text" placeholder="AI / Web / Data / Design"
+              value="Computer Science" /></label>
+          <label>School / Company <input id="reg-uni" type="text"
+              placeholder="College, Company, or Independent" /></label>
+        </div>
+        <label>Skills (comma-separated) <input id="reg-skills" type="text" placeholder="Python, React, SQL" /></label>
+        <label>Areas of interest (comma-separated) <input id="reg-interests" type="text"
+            placeholder="AI/ML, Web Dev, Data Science" /></label>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+      <p id="auth-error" class="error-text hidden"></p>
+    </div>
+  </div>
+
+  <!-- Floating Live AI Assistant -->
+  <button id="chat-toggle" class="chat-fab" type="button">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z" />
+    </svg>
+    <span>AI Assistant</span>
+  </button>
+
+  <div id="chat-panel" class="hidden" role="dialog" aria-label="AI Assistant">
+    <div class="chat-panel-head">
+      <div style="min-width:0;">
+        <div class="chat-panel-title">AI Assistant</div>
+        <div class="chat-panel-sub" id="chat-active-model">Configure API key to start</div>
+      </div>
+      <div class="chat-head-actions">
+        <button id="chat-clear-btn" class="btn-icon" type="button" title="Clear conversation" aria-label="Clear chat">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14H6L5 6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+          </svg>
+        </button>
+        <button id="chat-settings-btn" class="btn-icon" type="button" title="Model & API settings"
+          aria-label="Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1Z" />
+          </svg>
+        </button>
+        <button id="chat-close-btn" class="btn-icon" type="button" aria-label="Close">✕</button>
       </div>
     </div>
 
-    <button id="chat-toggle" class="btn btn-primary">Find a teammate</button>
-    <div id="chat-panel" class="hidden" role="dialog" aria-label="Teammate finder">
-      <div id="chat-log" aria-live="polite"><div class="chat-msg bot">Tell me what you want to build, or ask for people like me.</div></div>
-      <label>Upload resume (PDF) <input id="resume-file" type="file" accept="application/pdf" /></label>
-      <form id="chat-form">
-        <input id="chat-input" maxlength="500" aria-label="Your message" placeholder="I need someone who knows React" />
-        <button class="btn btn-primary">Send</button>
-      </form>
+    <div id="chat-settings" class="chat-settings">
+      <div class="chat-settings-grid">
+        <label>
+          Provider
+          <select id="chat-provider">
+            <option value="groq">Groq</option>
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="ollama">Ollama (Local)</option>
+            <option value="custom">Custom URL</option>
+          </select>
+        </label>
+        <label>
+          Model name
+          <input id="chat-model" type="text" placeholder="openai/gpt-oss-20b" value="openai/gpt-oss-20b" />
+        </label>
+      </div>
+      <label>
+        API Key <span class="key-note">(kept in this browser tab only)</span>
+        <div class="key-row">
+          <input id="chat-api-key" type="password" placeholder="Paste your API key (optional for Ollama)"
+            autocomplete="off" />
+          <button id="chat-key-toggle" class="btn btn-secondary btn-sm" type="button">Show</button>
+        </div>
+      </label>
+      <label>
+        Base URL
+        <input id="chat-base-url" type="url" value="https://api.groq.com/openai/v1"
+          placeholder="https://api.openai.com/v1" />
+      </label>
+      <label class="temp-label">
+        <span class="temp-head">
+          <span>Temperature</span>
+          <strong id="chat-temp-val" class="mono">0.5</strong>
+        </span>
+        <input id="chat-temperature" class="temp-slider" type="range" min="0" max="2" step="0.1" value="0.5" />
+        <span class="temp-scale"><span>0 · Focused</span><span>1 · Balanced</span><span>2 · Creative</span></span>
+      </label>
+      <button id="chat-save-cfg" class="btn btn-primary btn-sm btn-full" type="button">Save &amp; Start
+        Chatting</button>
     </div>
 
-    <script type="module" src="app.js?v=3"></script>
-  </body>
+    <div id="chat-log" aria-live="polite">
+      <div class="chat-msg bot">Ask me anything about <strong>CollabHub</strong> (teams, projects, endorsements,
+        leaderboard, profiles) or get help with coding, project ideas, interviews, writing, or debugging. Enter your
+        API key, model, and temperature above to go live.</div>
+    </div>
+
+    <form id="chat-form">
+      <input id="chat-input" maxlength="4000" aria-label="Your message" placeholder="Ask anything..." />
+      <button id="chat-send-btn" class="btn btn-primary btn-sm" type="submit">Send</button>
+    </form>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal hidden" aria-modal="true" role="dialog">
+    <div class="modal-card profile-card">
+      <div class="section-head" style="margin-bottom: 16px;">
+        <div class="person-head">
+          <div class="avatar avatar--gold" id="prof-avatar">--</div>
+          <div>
+            <div class="profile-name-row">
+              <h2 id="prof-name" style="margin: 0;">Profile</h2>
+              <span id="prof-role-badge" class="role-badge">Student</span>
+            </div>
+            <div class="item-sub" id="prof-sub"></div>
+          </div>
+        </div>
+        <div class="profile-head-actions">
+          <button id="prof-edit-btn" class="btn btn-primary btn-sm hidden" type="button">Edit Profile</button>
+          <button id="close-profile-btn" class="btn-icon" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="profile-meta">
+        <span class="tag tag-ok" id="prof-availability">Available</span>
+        <span class="item-sub mono" id="prof-email"></span>
+      </div>
+      <p class="muted" id="prof-bio" style="margin-top: 12px;"></p>
+      <div class="subcard" style="margin-top: 14px;">
+        <h3>Skills</h3>
+        <div id="prof-skills" class="tags"></div>
+      </div>
+      <div class="subcard" style="margin-top: 12px;">
+        <h3>Areas of Interest</h3>
+        <div id="prof-interests" class="tags"></div>
+      </div>
+      <div class="subcard" style="margin-top: 12px;">
+        <h3>Verified Endorsements</h3>
+        <div id="prof-endorsements" class="list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Send Invite Modal -->
+  <div id="invite-modal" class="modal hidden" aria-modal="true" role="dialog">
+    <div class="modal-card">
+      <div class="section-head">
+        <h2 style="margin: 0;">Send Team Invite</h2>
+        <button id="close-invite-btn" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+      <p class="muted" id="invite-target-label">Invite teammate to collaborate.</p>
+      <form id="invite-form" class="form">
+        <label>
+          Attach to project (optional)
+          <select id="invite-project"></select>
+        </label>
+        <label>
+          Suggested role
+          <input id="invite-role" type="text" placeholder="e.g. Backend Engineer, Designer" />
+        </label>
+        <label>
+          Personal message
+          <textarea id="invite-message" rows="3"
+            placeholder="Hey! Your skills match my project — want to team up?"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-full" id="invite-send-btn">Send Invite</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Profile & Settings Modal -->
+  <div id="edit-profile-modal" class="modal hidden" aria-modal="true" role="dialog">
+    <div class="modal-card profile-card">
+      <div class="section-head" style="margin-bottom: 12px;">
+        <div>
+          <h2 style="margin: 0;">Profile &amp; Settings</h2>
+          <div class="item-sub" id="edit-profile-account"></div>
+        </div>
+        <button id="close-edit-profile-btn" class="btn-icon" aria-label="Close">✕</button>
+      </div>
+      <form id="edit-profile-form" class="form">
+        <div class="grid-two">
+          <label>
+            Field / Major
+            <input id="edit-major" type="text" placeholder="e.g. Computer Science" />
+          </label>
+          <label>
+            School / Company
+            <input id="edit-uni" type="text" placeholder="e.g. MIT or Independent" />
+          </label>
+        </div>
+        <label>
+          Availability
+          <select id="edit-availability">
+            <option value="Available">Available</option>
+            <option value="Open for Team">Open for Team</option>
+            <option value="Recruiting">Recruiting</option>
+            <option value="Busy">Busy</option>
+          </select>
+        </label>
+        <label>
+          Skills <span class="key-note">(comma-separated)</span>
+          <input id="edit-skills" type="text" placeholder="Python, React, FastAPI, SQL" />
+        </label>
+        <label>
+          Areas of Interest <span class="key-note">(comma-separated)</span>
+          <input id="edit-interests" type="text" placeholder="AI Apps, FinTech, HealthTech" />
+        </label>
+        <label>
+          Bio
+          <textarea id="edit-bio" rows="3" placeholder="Tell teammates what you're building or looking for..."></textarea>
+        </label>
+        <p id="edit-profile-error" class="error-text hidden"></p>
+        <div class="action-row" style="justify-content: flex-end;">
+          <button type="button" id="cancel-edit-profile-btn" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="submit" id="save-profile-btn" class="btn btn-primary btn-sm">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="app.js?v=18"></script>
+</body>
+
 </html>

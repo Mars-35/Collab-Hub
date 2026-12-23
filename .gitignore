@@ -1,9 +1,15 @@
 .env
+.env.*
+!.env.example
 *.db
+*.sqlite
+*.sqlite3
 chroma_db/
 venv/
 .venv*/
 __pycache__/
 *.pyc
+.pytest_cache/
+*.log
 node_modules/
 .DS_Store

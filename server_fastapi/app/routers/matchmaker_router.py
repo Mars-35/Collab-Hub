@@ -26,7 +26,7 @@ router = APIRouter(prefix="/api/matchmaker", tags=["AI RAG Matchmaker & LangGrap
 
 
 def _load_candidates_by_id(db: Session) -> Dict[int, Dict[str, Any]]:
-    students = db.query(User).filter(User.role == "student").all()
+    students = db.query(User).filter(User.role != "recruiter").all()
     endorsements = db.query(Endorsement).all()
     completed_projects = db.query(Project).filter(Project.status == "Completed").all()
 

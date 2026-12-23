@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.auth import get_current_user, get_optional_user
 from app.database import get_db
-from app.models import JoinRequest, Project, User
+from app.models import JoinRequest, Notification, Project, User
 from app.schemas import ProjectCreate, ProjectOut
 
 router = APIRouter(prefix="/api/projects", tags=["Projects"])
@@ -73,6 +73,48 @@ def create_project(
     db.add(proj)
     db.commit()
     db.refresh(proj)
+
+    # Notify matching users whose skills or areas of interest align with the new project.
+    proj_skills = {s.lower().strip() for s in (proj.required_skills or []) if s.strip()}
+    proj_domain = (proj.domain or "").lower().strip()
+    candidates = db.query(User).filter(User.id != current_user.id, User.role != "recruiter").all()
+    scored = []
+    for u in candidates:
+        u_skills = {s.lower().strip() for s in (u.skills or [])}
+        u_interests = {i.lower().strip() for i in (u.interests or [])}
+        u_major = (u.major or "").lower()
+        skill_hits = sorted(proj_skills & u_skills)
+        domain_hit = bool(
+            proj_domain and (
+                proj_domain in u_interests
+                or proj_domain in u_major
+                or any(proj_domain in i or i in proj_domain for i in u_interests)
+            )
+        )
+        if skill_hits or domain_hit:
+            scored.append((len(skill_hits) * 2 + (1 if domain_hit else 0), u, skill_hits, domain_hit))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    for _, u, skill_hits, domain_hit in scored[:12]:
+        reasons = []
+        if skill_hits:
+            reasons.append(f"skills: {', '.join(skill_hits[:3])}")
+        if domain_hit:
+            reasons.append(f"interest: {proj.domain}")
+        db.add(Notification(
+            recipient_id=u.id,
+            sender_id=current_user.id,
+            sender_name=current_user.full_name,
+            project_id=proj.id,
+            project_title=proj.title,
+            notif_type="project_match",
+            message=f"New project '{proj.title}' matches your {' & '.join(reasons)}.",
+            status="info",
+            is_read=0,
+        ))
+    if scored:
+        db.commit()
+
     return _to_project_out(proj)
 
 
@@ -95,6 +137,17 @@ def join_project(
     mine = {"project_id": project_id, "user_id": current_user.id}
     if not db.query(JoinRequest).filter_by(**mine).first():
         db.add(JoinRequest(**mine))
+        db.add(Notification(
+            recipient_id=proj.creator_id,
+            sender_id=current_user.id,
+            sender_name=current_user.full_name,
+            project_id=proj.id,
+            project_title=proj.title,
+            notif_type="join_request",
+            message=f"{current_user.full_name} requested to join '{proj.title}'.",
+            status="info",
+            is_read=0,
+        ))
         db.commit()
     item = _to_project_out(proj)
     item.requested = True
@@ -123,6 +176,21 @@ def decide_request(
         proj.members = [*(proj.members or []), user_id]
         proj.current_team = len(proj.members)
     db.delete(req)
+    db.add(Notification(
+        recipient_id=user_id,
+        sender_id=current_user.id,
+        sender_name=current_user.full_name,
+        project_id=proj.id,
+        project_title=proj.title,
+        notif_type="update",
+        message=(
+            f"Your request to join '{proj.title}' was approved! Welcome to the team."
+            if approve
+            else f"Your request to join '{proj.title}' was declined."
+        ),
+        status="info",
+        is_read=0,
+    ))
     db.commit()
     db.refresh(proj)
     return _to_project_out(proj)
